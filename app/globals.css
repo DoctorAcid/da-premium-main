@@ -1,26 +1,103 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-primary: #8000FF;
+  --color-border-dark: #151515;
+  --color-border-light: #F3F3F3;
+  --color-background-dark: #000000;
+  --color-background-light: #ffffff;
+  --color-text-dark: #ffffff;
+  --color-text-light: #000000;
+  --color-secondary: #4A5568;
+  --color-accent: #F6AD55;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --text: #000;
+    --text-secondary: #4a5568;
+    --background: #fff;
+    --border: #e2e8f0;
+    --primary: #2b6cb0;
+    --secondary: #718096;
+    --accent: #f6ad55;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --text: #fff;
+      --text-secondary: #6C737B;
+      --background: #000;
+      --border: #1F1F1F;
+      --primary: #63b3ed;
+      --secondary: #a0aec0;
+      --accent: #f6ad55;
+    }
   }
 }
 
+* {
+  box-sizing: border-box;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--background);
+}
+
+h1 {
+  font-size: 104px;
+  line-height: 104px;
+  letter-spacing: -6px;
+  font-family: DM Sans, sans-serif;
+  text-transform: capitalize;
+  color: var(--text)
+}
+
+h2 {
+  font-size: 64px;
+  line-height: 64px;
+  letter-spacing: -6px;
+  font-family: DM Sans, sans-serif;
+  text-transform: capitalize;
+  color: var(--text)
+}
+h3 {
+  font-size: 48px;
+  line-height: 48px;
+  letter-spacing: -2px;
+  font-family: DM Sans, sans-serif;
+  text-transform: capitalize;
+  color: var(--text)
+}
+h4 {
+  font-size: 24px;
+  line-height: 24px;
+  letter-spacing: -6px;
+  font-family: DM Sans, sans-serif;
+  text-transform: capitalize;
+  color: var(--text)
+}
+h5 {
+  font-size: 16px;
+  line-height: 16px;
+  letter-spacing: 0.24em  ;
+  font-family: DM Mono, sans-serif;
+  text-transform: uppercase;
+  color: var(--text)
+}
+
+
+p {
+  font-size: 16px;
+  line-height: 1.5;
+  font-family: DM Mono, sans-serif;
+  color: var(--text-secondary);
+}
+
+.border-draw {
+  border-left: 1px solid var(--border); /* purple-500 */
+  height: 100%;
+  width: 100%;
+  transform-origin: top;
+  transform: scaleY(0);
 }
